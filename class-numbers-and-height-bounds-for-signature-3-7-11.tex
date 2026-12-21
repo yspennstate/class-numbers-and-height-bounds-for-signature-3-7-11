@@ -1,0 +1,942 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\emergencystretch=1.5em
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\def\kindth{Theorem}
+\def\kindlem{Lemma}
+\def\labelkind#1:#2\endkind{\csname kind#1\endcsname}
+\providecommand{\cref}[1]{\labelkind#1\endkind~\ref{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Class numbers and height bounds for signature $(3,7,11)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We associate three polynomials of degrees $3,7,11$ to a primitive
+nonzero integer solution of $x^3+y^7=z^{11}$. If any one is reducible,
+then $463\mid xyz$ and $\max(|x|^3,|y|^7,|z|^{11})>10^{4599}$.
+The cubic alone gives a threshold of $10^{36250}$, and degree eleven
+gives $10^{5940}$. The proof uses two cyclotomic power conditions
+simultaneously. For the irreducible polynomials we determine the field
+discriminants and give class number obstructions. In particular, for
+$xy>0$ and $z$ odd, either $11$ divides the class number of
+$\mathbb Q(\sqrt{-xy})$ or one of $x,y$ has at least $45$ distinct prime
+divisors.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D41, secondary 11R18, 11R29.
+
+\noindent\textit{Keywords.} Generalized Fermat equation, Dickson polynomials, cyclotomic units, class numbers.
+
+\section{Introduction}\label{sec:intro}
+Consider the equation
+\begin{equation}\label{eq:main}
+                   x^3+y^7=z^{11}
+\end{equation}
+in nonzero integers with $\gcd(x,y,z)=1$. Signs are unrestricted. The bases
+are pairwise coprime, since a prime dividing two would divide the third.
+\leavevmode\phantomsection\label{nt:H_s1}Put $H=\max(|x|^3,|y|^7,|z|^{11})$. We give a test that excludes, for
+example, positive solutions with $z$ odd, $11\nmid h(\mathbb Q(\sqrt{-xy}))$
+and fewer than $45$ distinct prime divisors in each of $x,y$.
+\leavevmode\phantomsection\label{nt:h_s1}Here $h$ denotes the ideal class number.
+
+The finiteness theorem of Darmon and Granville~\cite{DG95}, as stated in
+\cite[Theorem 1.2]{RG}, applies to \eqref{eq:main} but gives no list of
+solutions. The signature lies outside the families in the table of
+Fermat--Catalan equations in \cite[Section 1]{RG}; see also the surveys and
+modular-method studies of Bennett, Chen, Dahmen, Yazdani~\cite{BCDY15},
+Bennett, Mih\u{a}ilescu, and Siksek~\cite{BMS16}, Siksek and Stoll~\cite{SS12},
+Dahmen and Siksek~\cite{DS14}, Freitas, Naskr\k{e}cki, and Stoll~\cite{FNS17},
+Billerey, Chen, Dieulefait, and Freitas~\cite{BCDF19,BCDF25}, and
+Cazorla Garc\'ia, Koutsianas, and Villagra Torcomian~\cite{CKV26}.
+Explicit bounds for generalized Fermat equations via inter-universal
+Teichm\"uller theory have been announced by Zhou~\cite{Zhou25a,Zhou25b}.
+A December 2026 manuscript of OpenAI~\cite{OpenAIBeal} announces a proof of
+the Beal conjecture, which would exclude all primitive solutions in signature
+$(3,7,11)$. The height bounds and class-number obstructions below are
+independent of that manuscript. Chen and Koutsianas
+\cite[Lemma 4.4 and Table 1]{CK} display the polynomials underlying our
+construction in models of Frey curves for two equal exponents. Those
+models alone give no restriction on rational roots in the present
+signature. Our main step is to extract two different perfect powers
+from one root and test their cyclotomic factorizations at the same
+primes. The unit classes in both factorizations must be consistent across
+all the primes. The resulting divisibilities give lower bounds for $H$
+on the reducible branches.
+
+\subsection*{The three polynomials}
+
+Use each row of the following array, setting $A=a^r$, $B=b^s$ so that
+$c^p=A-B$.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|c|rr|rr}
+p&c&a&r&b&s\\ \hline
+3&x&z&11&y&7\\
+7&y&z&11&x&3\\
+11&z&x&3&-y&7
+\end{array}
+\end{equation}
+Define $D_0=2$, $D_1=T$, $D_i=TD_{i-1}-c^2D_{i-2}$ for $i\ge2$ and
+\begin{equation}\label{eq:F}
+              F_p(T)=D_p(T)-2(A+B).
+\end{equation}
+\leavevmode\phantomsection\label{nt:omega_s1}Let $\omega(n)$ count the distinct prime divisors of a nonzero integer $n$.
+\leavevmode\phantomsection\label{nt:zeta_s1}For $n\ge 1$ write $\zeta_n$ for a primitive $n$th root of unity.
+
+\begin{theorem}\label{th:main}
+For any solution of \eqref{eq:main} as above, each $F_p$ is either
+irreducible over $\mathbb Q$ or has an integer root.
+If it is reducible, then $c$ is odd, $463\mid ab$, and the following
+additional conditions hold in the indicated row.
+\begin{enumerate}
+\item For $p=3$, $H>10^{36250}$. Either $3\cdot 7\mid z$ or
+$3\cdot11\mid y$. The same base divisible by $3$ has at least $40$
+distinct prime divisors congruent to $1$ modulo $77$, including $463$.
+\item For $p=7$, $H>10^{4599}$. If $7\mid x$, then $463\mid x$ and
+$\omega(x)\ge53$. Otherwise $463\mid z$ and $\omega(z)\ge44$.
+\item For $p=11$, $H>10^{5940}$. Either $463\mid x$ and $\omega(x)\ge46$,
+or $463\mid y$ and $\omega(y)\ge45$.
+\end{enumerate}
+\end{theorem}
+
+\leavevmode\phantomsection\label{nt:ind_s1}For a condition $C$ let $[C]$ be its indicator. \leavevmode\phantomsection\label{nt:mef_s1}Set
+\[
+ m=(p-1)/2,\quad e=[2\mid c],\quad
+ f=[F_p\text{ has no root modulo }p^2],
+ \qquad J=\mathbb Q(\sqrt{-pAB}).
+\]
+\leavevmode\phantomsection\label{nt:JDK_s1}Write $\Delta=\operatorname{disc}J$, with $\operatorname{disc}\mathbb Q=1$,
+and $K=J(\zeta_p+\zeta_p^{-1})$. \leavevmode\phantomsection\label{nt:vell_s1}Use $v_\ell$ for the valuation
+normalized by $v_\ell(\ell)=1$.
+
+\begin{theorem}\label{th:fields}
+If $p\mid ab$, then $f=0$. When $F_p$ is irreducible, the field
+$E=\mathbb Q[T]/(F_p)$ satisfies
+\begin{equation}\label{eq:disc}
+ \operatorname{disc}E
+ = \Delta^m p^{(m-1)(2-v_p(\Delta))} 2^{2me}p^{2f}.
+\end{equation}
+The splitting field $L$ is cyclic of degree $p$ over $K$. If $e=f=0$,
+then $L/K$ is everywhere unramified and $p\mid h(K)$.
+For $p=11$, $xy>0$ and $z$ odd, irreducibility also implies
+$11\mid h(\mathbb Q(\sqrt{-xy}))$ regardless of $f$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+If $H\le10^{4599}$ or $463\nmid xyz$, all three polynomials are
+irreducible. If $xy>0$, $z$ is odd and $11\nmid h(\mathbb Q(\sqrt{-xy}))$,
+then all the restrictions in part 3 of \cref{th:main} apply.
+\end{corollary}
+\begin{proof}
+The first assertion follows in each row from \cref{th:main}.
+For the second, \cref{th:fields} forces $F_{11}$ to be reducible.
+\end{proof}
+
+The bounds in \cref{th:main} concern solutions for which a specified
+polynomial is reducible. The case of three irreducible polynomials remains.
+
+\section{The splitting fields and local algebras}\label{sec:fields}
+
+\leavevmode\phantomsection\label{nt:Fwu_s2}Fix a row and abbreviate $F=F_p$. For $u\ne0$ the recurrence gives
+\begin{equation}\label{eq:laurent}
+ D_i(u+c^2/u)=u^i+(c^2/u)^i .
+\end{equation}
+Choose $w^2=AB$ and $u^p=A+B+2w$. Since $(A+B)^2-4w^2=c^{2p}$,
+$u$ is nonzero and $(c^2/u)^p=A+B-2w$. Write $\zeta=\zeta_p$.
+
+\begin{lemma}\label{lem:affine}
+The roots $d_i=u\zeta^i+(c^2/u)\zeta^{-i}$, indexed by
+$i\in\mathbb F_p$, are distinct. The Galois group acts by affine maps on
+the indices. The subfield of $L$ fixed by its translations is $K$.
+If $F$ is reducible, it has an integer root.
+\end{lemma}
+\begin{proof}
+The root formula follows from \eqref{eq:laurent}. Equality for distinct
+indices $i,j$ would give $u^2\zeta^{i+j}=c^2$, hence $4w=0$.
+\leavevmode\phantomsection\label{nt:sig_s2}For an absolute Galois element $\sigma$ put
+$\sigma(w)=\epsilon w$ and $\sigma(\zeta)=\zeta^\chi$. For
+$\epsilon=1$ it sends $u$ to $u\zeta^t$ for some $t$, and for
+$\epsilon=-1$ it sends $u$ to $(c^2/u)\zeta^{-t}$ for some $t$.
+In either case the permutation is $i\mapsto t+\epsilon\chi i$.
+
+The multiplier is $1$ only if $\chi=\pm1$, exactly the condition for
+fixing $\zeta+\zeta^{-1}$. On this subgroup the sign $\chi$ describes
+the action on $\sqrt{-p}$. Indeed the product of pairwise differences
+of all $p$th roots of unity has square $(-1)^mp^p=-p^p$, by the
+derivative of $T^p-1$. Inversion changes its sign by $m$ transpositions.
+Thus a multiplier of $1$ is equivalent to fixing both $\zeta+\zeta^{-1}$
+and $\sqrt{-p}\,w$. This identifies the fixed field even if $J=\mathbb Q$.
+
+The subgroup of translations is either the full additive group or
+trivial. In the former case the action is transitive and $L/K$ is cyclic
+of degree $p$. In the latter the group injects into $\mathbb F_p^\times$.
+Averaging any orbit in $\mathbb F_p$ gives a fixed index, since the orbit
+size is prime to $p$ and affine maps preserve the average. The
+corresponding root is rational and hence integral by monicity.
+\end{proof}
+
+Differentiating \eqref{eq:laurent} gives
+\begin{equation}\label{eq:derivative}
+ D'_p(u+c^2/u)=p\frac{u^p-(c^2/u)^p}{u-c^2/u}.
+\end{equation}
+At $T=\pm2c$ the geometric sum in the quotient gives
+$D'_p(\pm2c)=p^2c^{p-1}$. In the product of the derivatives at the roots
+the denominators have product $4w$, since doubling permutes the indices
+modulo $p$ and $\prod_i\zeta^i=1$. Thus
+\begin{equation}\label{eq:poly-disc}
+                    \operatorname{disc}F=(-1)^m p^p(4w)^{p-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+At primes outside $2pAB$ the splitting field is unramified.
+At any $\ell\mid AB$ with $\ell\ne 2,p$ there is a root over
+$\mathbb Q_\ell$. At $2$ there is a local root if $c$ is odd, and
+if $c$ is even then $F$ defines a totally ramified extension of
+$\mathbb Q_2$ of degree $p$. At $p$ there is a local root if $f=0$,
+which holds in particular when $p\mid AB$. If $f=1$ a translate of
+$F$ is Eisenstein at $p$.
+\end{lemma}
+\begin{proof}
+The unramified assertion follows by lifting the distinct roots of the
+reduction over a finite unramified extension, using \eqref{eq:poly-disc}.
+For $\ell\mid AB$ away from $2,p$, one of $F(2c)=-4B$ and $F(-2c)=-4A$
+vanishes modulo $\ell$ with unit derivative. For $c$ odd, $0$ is a simple
+root modulo $2$, since the coefficient of $T$ in $D_p$ is
+$(-1)^mpc^{p-1}$ by the recurrence. These roots lift by Hensel's lemma.
+
+If $c$ is even then $A,B$ are odd and equal modulo $8$.
+The constant coefficient has valuation $2$ at $2$, and the recurrence
+makes every other nonleading coefficient divisible by $4$. Each root
+reduces to $0$, so the leading and constant terms must have the same
+valuation. Each root has valuation $2/p$, giving local degree and
+ramification index $p$. In particular $F$ is irreducible over $\mathbb Q$.
+
+Modulo $p$ the two polynomials $D_p$ and $D'_p/p$ reduce to $T^p$ and
+$(T^2-4c^2)^m$. This follows from \eqref{eq:laurent} and \eqref{eq:derivative},
+first with $c$ indeterminate. Substitution of $u+c^2/u$ is injective
+by the leading Laurent power, so the first congruence also shows that the
+nonleading coefficients of $D_p$ are multiples of $p$. Suppose $p\nmid AB$ and put $h=2(A+B)$.
+The only possible residue of a root is $h$, and
+$h^2-4c^2\equiv16AB\pmod p$ since $c^p=A-B$.
+We have $F(h+pt)\equiv F(h)\pmod{p^2}$. If $p^2\mid F(h)$,
+then $F(h+pt)/p^2$ reduces to a linear polynomial in $t$ of nonzero
+slope, as the coefficients of degrees $2$ through $p-1$ in $F(h+T)$
+are divisible by $p$. Hensel's lemma applies. Otherwise $F(h+T)$ is
+Eisenstein.
+
+If $p\mid AB$, take $h=\pm2c$ with $p^3\mid F(h)$.
+For $p=3$ we have $v_3(F(h))\ge7>2v_3(F'(h))=4$, so the strong
+Hensel inequality applies. For $p=7,11$, $F(h+pt)/p^3$ is integral and
+reduces to a linear polynomial with slope $c^{p-1}$. Indeed the
+quadratic coefficient in $D_p(2c+T)$ is $196c^5$ or $1210c^9$,
+respectively, by the recurrence, and changes sign at $-2c$. The
+cubic coefficient vanishes modulo $p$. All higher terms after
+substitution and division are divisible by $p$. This proves the last
+local root assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:fields}]
+Assume $F$ irreducible. By \cref{lem:affine} its splitting field
+has the stated group over $K$. At a prime with a local root the
+decomposition group fixes one index. Thus it meets the translations
+trivially and the primes of $K$ there split completely in $L/K$.
+Centering the indices at this fixed point makes the action multiplication.
+The nonzero indices are a disjoint union of $(p-1)/[K:\mathbb Q]$ copies
+of the multiplier group acting on itself, restricted to the decomposition
+group. This is the corresponding number of copies of the action on the
+embeddings of $K$. Consequently
+\[
+ E\otimes\mathbb Q_\ell \simeq \mathbb Q_\ell \times
+ (K\otimes\mathbb Q_\ell)^{(p-1)/[K:\mathbb Q]} .
+\]
+Indeed each orbit gives the field fixed by the stabilizer of a
+representative in the local splitting field.
+
+For clarity we compute the resulting discriminant exponents.
+The real cyclotomic subfield of degree $m$ is unramified off $p$ and
+totally ramified at $p$ by separability away from $p$ and the Eisenstein
+polynomial \leavevmode\phantomsection\label{nt:Phip_s2}$\Phi_p(1+T)$, where $\Phi_p$ is the cyclotomic polynomial.
+Since $m$ is odd, $[K:\mathbb Q]=m[J:\mathbb Q]$.
+Away from $p$ the local discriminant exponent of $K$ is
+$m v_\ell(\Delta)$ by unramified base change and the tower formula.
+With the multiplicity above this gives $m v_\ell(\Delta)$ for $E$
+also, since if $J=\mathbb Q$ both exponents vanish. At $p$ the
+ramification index in $K$ is $m$ when $p\nmid\Delta$ and $2m$ otherwise,
+by unramified base change in the first case and coprime ramification
+indices in the second.
+
+We use that the discriminant exponent of a tame local extension of
+ramification index $t$ and residue degree $j$ is $j(t-1)$.
+Over the maximal unramified subfield a uniformizer generates the
+totally ramified extension, since its valuation has denominator $t$.
+Its minimal polynomial is Eisenstein by the valuations of its conjugates.
+Its powers of degrees $0$ through $t-1$ form an integral basis since
+nonzero terms in a linear combination have distinct valuations modulo
+$\mathbb Z$, so the sum is integral precisely for integral coefficients.
+The derivative at the uniformizer has valuation $t-1$ in uniformizer
+units, as $t$ is a unit. The norm of this derivative and the tower
+formula give the stated exponent.
+
+Thus at $p$ when $f=0$ the exponent in $\operatorname{disc}E$
+is $(p-1)(1-1/t)$ for $t=m$ or $2m$, namely $p-3$ or $p-2$.
+When $f=1$, $p\nmid AB$ and $v_p(\Delta)=1$. The Eisenstein
+translate gives an integral basis by the same distinct-valuation
+argument, so \eqref{eq:poly-disc} gives exponent $p$.
+At $2$ when $e=1$ the tame exponent is $p-1$ and $\Delta$ is odd
+because $AB\equiv1\pmod8$ and $-p\equiv1\pmod4$.
+All remaining primes outside $2pAB$ contribute zero.
+The sign agrees with that of $\Delta^m$ by the discriminant square
+class in \eqref{eq:poly-disc}. This proves \eqref{eq:disc}.
+If $e=f=0$, \cref{lem:local} and the splitting just established give
+unramifiedness at every finite place. No infinite place ramifies
+in a cyclic extension of odd degree. Hilbert's Theorem 94, part 2
+\cite[Theorem 6.1]{Best}, now gives $p\mid h(K)$.
+
+\leavevmode\phantomsection\label{nt:Malpha_s2}Finally take $p=11$, $xy>0$, $z$ odd. Put
+$M=\mathbb Q(w)=\mathbb Q(\sqrt{-xy})$ and
+$\alpha=(A+B+2w)/c^p$. It has norm one and trace $2(A+B)/c^p$.
+Away from $c$ both $\alpha$ and its inverse are integral. At each
+$\ell\mid c$ the numerator of the trace is a unit since $\ell$ is odd,
+$A\equiv B\pmod\ell$ and $\ell\nmid AB$. At each extension of $v_\ell$
+the valuations of $\alpha,\alpha^{-1}$ are opposite and nonzero, so
+their minimum is $-p v_\ell(c)$ by the trace. Thus the fractional ideal
+of $\alpha$ is a $p$th power. If $p\nmid h(M)$ its ideal root is
+principal. The units of an imaginary quadratic field have orders
+$1,2,3,4$ or $6$, by their absolute values and integral traces.
+Consequently $\alpha=\beta^p$ in $M$, with $\beta$ of norm one.
+But $c(\beta+\beta^{-1})$ is then a rational root of $F$
+by \eqref{eq:laurent}, a contradiction.
+\end{proof}
+
+\section{Factoring at an integer root}\label{sec:factor}
+
+\leavevmode\phantomsection\label{nt:UV0_s3}Assume $F_p(d)=0$ with $d\in\mathbb Z$. Then $c$ is odd by
+\cref{lem:local}. No odd prime divides both $d$ and $c$, since it would
+divide both $A+B$ and $A-B$. Put
+\[
+ U_0=(d+2c)/4,\qquad V_0=(d-2c)/4,\qquad
+ P(U,V)=\sum_{i=0}^{m}\binom{p}{2i}U^{m-i}V^i .
+\]
+Write $P_0=P(U_0,V_0)$, $Q_0=P(V_0,U_0)$.
+For $X=\sqrt{U_0}+\sqrt{V_0}$ and $Y=\sqrt{U_0}-\sqrt{V_0}$ we have
+$XY=c$, $X^2+Y^2=d$. By \eqref{eq:laurent},
+$(X^p+Y^p)^2=4A$ and $(X^p-Y^p)^2=4B$.
+Expanding gives
+\begin{equation}\label{eq:bin}
+                 A=U_0P_0^2,\qquad B=V_0Q_0^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:norm}
+For $p=7,11$ the root $d$ is even. For every even $d$ put
+$(u,v,P_*,Q_*)=(U_0,V_0,P_0,Q_0)$. For odd $d$ put
+$(u,v,P_*,Q_*)=(4U_0,4V_0,P_0/2,Q_0/2)$. These are nonzero
+integers satisfying $A=uP_*^2$, $B=vQ_*^2$. We have
+$\gcd(u,v)=1$ and both $\gcd(u,P_*)$ and $\gcd(v,Q_*)$ divide $p$.
+For $p=7,11$, set $\alpha=[p\mid u]$, $\beta=[p\mid v]$. Then
+\begin{equation}\label{eq:powers}
+ p^{2\alpha}u,\ P_*/p^\alpha\ \text{are }r\text{th powers},
+ \qquad p^{2\beta}v,\ Q_*/p^\beta\ \text{are }s\text{th powers}.
+\end{equation}
+In particular $\alpha=[p\mid a]$ and $\beta=[p\mid b]$.
+\end{lemma}
+\begin{proof}
+At odd $d$ the recurrence for $D_j(d)$ modulo $2$ repeats $0,1,1$.
+Thus $3\mid p$. For $p=3$ we have $P_0=d-c$, $Q_0=d+c$, giving
+integrality after the indicated rescaling for odd $d$.
+
+For even $d$ the quotients
+$(X^p+Y^p)/(X+Y)$ and $(X^p-Y^p)/(X-Y)$ are $P_0,Q_0$.
+As functions of $m$ with exponent $2m+1$ both satisfy
+$R_{m+2}=dR_{m+1}-c^2R_m$ by their expressions in $X,Y$.
+Their initial terms are $1,d-c$ and $1,d+c$, respectively.
+Hence both are odd integers. Now \eqref{eq:bin} forces $U_0,V_0$
+to be integers, since their only possible denominators are powers of $2$.
+
+Coprimality across the two factorizations follows from $\gcd(A,B)=1$.
+For $p=3$ the formulas in $d,c$ show that a common odd divisor of
+$u,P_*$ or of $v,Q_*$ divides $3c$ and is coprime to $c$.
+A common even divisor is impossible by the parity of $P_*,Q_*$
+for even $d$ and of $u,v$ for odd $d$.
+For $p=7,11$, reduction of $P(u,v)$ modulo $u$ gives $pv^m$,
+and reduction modulo $p$ gives $u^m$.
+If $p\mid u$ then $v_p(P_*)=1$, since every term except $pv^m$
+is divisible by $p^2$ as $m\ge3$. Interchanging $u,v$ gives
+the corresponding statements for $Q_*$. Thus $p$ is the only
+possible common prime in each pair and occurs exactly once in the
+polynomial factor when present. Away from $p$ the valuations in each
+factor are multiples of $r$ or $s$ because these exponents are odd.
+At $p$ we have $v_p(u)=r v_p(a)-2\alpha$ and
+$v_p(v)=s v_p(b)-2\beta$. This proves \eqref{eq:powers} including signs.
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+We have $\max(|U_0|,|V_0|)\le H^{1/p}$.
+If $AB>0$ both $P_0^2,Q_0^2$ are at least $H^{1-1/p}$.
+If $AB<0$ at least one is.
+\end{lemma}
+\begin{proof}
+If $AB<0$, then $|U_0|+|V_0|=|c|=H^{1/p}$ and
+$H=|U_0|P_0^2+|V_0|Q_0^2$, giving both claims.
+For $AB>0$ the coordinates have the same sign. The binomial sums
+give $|P_0|\ge |U_0|^m$, $|Q_0|\ge |V_0|^m$, proving the first bound.
+\leavevmode\phantomsection\label{nt:abp_s3}Write $a'=\sqrt{|U_0|}$, $b'=\sqrt{|V_0|}$. Suppose $a'\ge b'$.
+Then $|A|=H$ since $A-B=c^p$ and $U_0-V_0=c$ with odd $p$ and
+the corresponding signs in \eqref{eq:bin}.
+Moreover $|Q_0|\ge|P_0|$, since after using the binomial sums this
+inequality is equivalent to
+$(a'-b')(a'+b')^p\ge(a'+b')(a'-b')^p$.
+Now $P_0^2=H/|U_0|\ge H^{1-1/p}$. Interchanging coordinates treats
+$b'\ge a'$.
+\end{proof}
+
+\begin{proposition}\label{prop:squares}
+\leavevmode\phantomsection\label{nt:prop_sq}Let $S(n)$ be the greatest square dividing $|n|$ and let
+$R_p(n)$ be the product of $\ell^{v_\ell(n)}$ over primes
+$\ell\equiv\pm1\pmod p$ for which $v_\ell(n)$ is even. Define
+\[
+ W(n,k)=
+ \begin{cases}
+ 4\cdot 3^{(k-1)[3\mid n]} S(n)^k & p=3,\\
+ p^{2[p\mid n]}R_p(n)^k & p=7,11.
+ \end{cases}
+\]
+At an integer root, $W(a,r)\ge |A|/H^{1/p}$ and
+$W(b,s)\ge |B|/H^{1/p}$. Both bounds can be replaced by $H^{1-1/p}$
+if $AB>0$, and at least one quantity reaches $H^{1-1/p}$ if $AB<0$.
+\end{proposition}
+\begin{proof}
+It suffices by \eqref{eq:bin} and \cref{lem:size} to bound $P_0^2,Q_0^2$
+by the respective $W$'s. For $p=3$, primes other than $3$ in $P_*$
+have even valuation in $a$ by \cref{lem:norm}. If $j=v_3(a)$ is odd
+then $2v_3(P_*)\le rj-1$, and for even $j$ the bound $rj$ suffices.
+This gives $4P_*^2\le W(a,r)$ and $P_0^2\le4P_*^2$.
+The same argument uses $v_3(b)$ and $s$ for $Q_*$.
+
+For $p\ge7$, any prime $\ell\ne p$ dividing $P_*$ is odd and
+$\ell\nmid uv$. Choose square roots of $u,v$ in $\mathbb F_{\ell^2}$
+and form $X,Y$ there as before. Then $X^p+Y^p=0$, and $X,Y$
+are nonzero since they cannot both vanish. As $X/Y\ne-1$,
+its order is $2p$. For $\ell\ne p$ dividing $Q_*$ the same construction
+gives $(X/Y)^p=1$ with $X/Y\ne1$. Thus $p\mid\ell^2-1$ in both cases,
+and the valuations in the corresponding bases are even by coprimality
+in \cref{lem:norm}. The contribution at $p$ is covered by the
+valuation one in that lemma.
+\end{proof}
+
+\section{Cyclotomic fields for the sieves}\label{sec:cyclo}
+
+\begin{lemma}\label{lem:class}
+For $n=7,11$ the fields $M=\mathbb Q(\zeta_n)$ and
+$M^+=\mathbb Q(\zeta_n+\zeta_n^{-1})$ have class number one.
+\end{lemma}
+\begin{proof}
+Put $d=(n-1)/2$. The power basis of $\zeta_n$ has absolute discriminant
+$n^{n-2}$ by taking the norm of
+$\Phi'_n(\zeta_n)=n\zeta_n^{-1}/(\zeta_n-1)$.
+Thus its index is supported at $n$.
+The discriminant of $M^+$ is $n^{d-1}$ by total tame ramification at $n$
+and unramifiedness elsewhere.
+
+For a field of degree $N$ with $r_2$ pairs of complex embeddings and
+discriminant $D$, each ideal class has an integral representative of norm
+at most $(4/\pi)^{r_2}N!\sqrt{|D|}/N^N$.
+Indeed the lattice of an integral ideal $I$ has covolume
+$2^{-r_2}\sqrt{|D|}\operatorname{N}(I)$ by the embedding determinant.
+In real and complex coordinates the body
+$\sum |x_i|+2\sum |z_j|\le t$ has volume
+$2^{N-2r_2}(\pi/2)^{r_2}t^N/N!$ by polar integration on the simplex.
+When this exceeds $2^N$ times the covolume, the half-scaled body contains
+two distinct points differing by a lattice vector, by integrating over a
+fundamental domain the sum of the translated indicators.
+The difference $\gamma$ belongs to the original body by convexity and
+symmetry, with $|\operatorname{N}(\gamma)|\le(t/N)^N$ by the arithmetic
+and geometric mean inequality. Letting $t$ decrease to the threshold and
+using integrality gives the bound for $(\gamma)I^{-1}$ in the inverse class.
+
+For $M$ the bounds are less than $5,60$, respectively, using $\pi>3.14$.
+For $M^+$ they are less than $2,5$. Away from $n$, prime ideal norms
+in $M$ are $1$ modulo $n$ by reduction of the primitive root, which
+retains order $n$ since $\operatorname{N}(1-\zeta_n)=n$. In $M^+$
+the norms are $\pm1$ modulo $n$ because residue Frobenius fixes the sum
+of the root and its inverse. These tests leave only the ramified prime,
+principal in $M$ with generator $1-\zeta_n$, and norm $23$ in $M$
+for $n=11$. Indeed among $12,23,34,45,56$ only $23$ is a prime power.
+The norm of $1+\zeta_{11}+\zeta_{11}^3$ is $23$. To compute the
+resultant, reduce $\Phi_{11}$ modulo $T^3+T+1$ to $2-3T^2$ and take
+the determinant of multiplication by this remainder in the basis
+$1,T,T^2$, giving
+$\det\left(\begin{smallmatrix}2&3&0\\0&5&3\\-3&0&5\end{smallmatrix}\right)=23$.
+All primes over $23$ are conjugate, proving the lemma.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:lamq_s4}For primes $q,\ell$ with $q\mid\ell-1$, use a homomorphism
+from the multiplicative group to the additive group
+\[
+ \lambda_q:\mathbb F_\ell^\times\longrightarrow\mathbb Z/q\mathbb Z
+\]
+with kernel the $q$th powers. Concretely, label the cosets of the $q$th
+powers by the exponents $0,\ldots,q-1$ of the least positive non-$q$th
+power. The character is undefined at zero. All finite checks below are
+given in \texttt{sieve.py}. Primality is tested by trial division
+through the integer square root.
+
+\section{The cubic}\label{sec:cubic}
+
+\leavevmode\phantomsection\label{nt:cub_s5}Assume $F_3$ has a root $d$. Use $(n,q)=(7,11)$ when $3\nmid y$
+and $(11,7)$ otherwise. Of the two factorizations of \cref{lem:norm}
+write the $n$th power as $tD^2$ and the $q$th power as $s'E'^2=N^q$.
+Here $N=z$ or $y$, respectively. For $n=7$ take
+$(t,D,s',E')=(v,Q_*,u,P_*)$ and for $n=11$ interchange the two pairs.
+By construction $3\nmid tD$ and $t,D$ are coprime signed $n$th powers.
+
+For even $d$ we have $D=t+3s'$, $E'=s'+3t$.
+For odd $d$ we have $8D=t+3s'$, $8E'=s'+3t$.
+Choose coprime $U,V$ and integers $R,S$ by
+\[
+ (U^n,V^n,R,S)=
+ \begin{cases}
+ (D,-t,s',E') & d\text{ even},\\
+ (t,D,E',-s') & d\text{ odd}.
+ \end{cases}
+\]
+Then $U^n+V^n=3R$, $U^n-8V^n=3S$. All these factors are nonzero.
+If $3\nmid N$, both $R,S$ are $q$th powers.
+If $3\mid N$ then $3$ divides both $s',E'$ by the linear relations, and
+$\min(v_3(s'),v_3(E'))=1$ by \cref{lem:norm}. As
+$v_3(s')+2v_3(E')\equiv0\pmod q$, the two valuations modulo $q$ are
+$(q-2,1)$ or $(1,(q-1)/2)$. All other valuations are multiples of $q$.
+Hence
+\begin{equation}\label{eq:two}
+ U^n+V^n=3^k a_1^q,\qquad U^n-8V^n=3^j b_1^q
+\end{equation}
+for nonzero integers $a_1,b_1$. The pair $(k,j)$ is $(1,1)$ if
+$3\nmid N$, and otherwise one of
+$(q-1,2),((q+1)/2,2),(2,q-1),(2,(q+1)/2)$.
+
+Write $C(U,V)=\sum_{i=0}^{n-1}U^{n-1-i}(-V)^i$.
+Since $C(U,V)\equiv nU^{n-1}\pmod{U+V}$,
+the gcd of $U+V$ and $C(U,V)$ divides $n$. Also $3\mid U+V$ by
+\eqref{eq:two}. Modulo $n$ the polynomial $C$ equals $(U+V)^{n-1}$,
+and if $n\mid U+V$ binomial expansion about $U=-V$ gives
+$C(U,V)\equiv nV^{n-1}\pmod{n^2}$. Therefore
+\begin{equation}\label{eq:cycl}
+ C(U,V)=n^g W^q,\qquad g=[n\mid U+V],\qquad W\in\mathbb Z .
+\end{equation}
+
+\begin{lemma}\label{lem:quot}
+For $\xi=U+\zeta_n V$, the element $\xi/\bar\xi$ is a $q$th power
+in $M=\mathbb Q(\zeta_n)$.
+\end{lemma}
+\begin{proof}
+The conjugates of $\xi$ are pairwise coprime off $n$. Indeed their
+differences are $V$ times a difference of roots of unity of norm $n$,
+and $\gcd(U,V)=1$. Their product is $C(U,V)$. By \eqref{eq:cycl}
+each valuation outside $n$ is a multiple of $q$, and the valuation
+of $\xi$ at the unique prime over $n$, in uniformizer units, is $g$.
+By \cref{lem:class},
+$\xi=\epsilon(1-\zeta_n)^g\gamma^q$ for a unit $\epsilon$ and an
+algebraic integer $\gamma$. Every conjugate of $\epsilon/\bar\epsilon$
+has absolute value one. Its powers are algebraic integers with bounded
+degree and bounded coefficients of their minimal polynomials, so it
+is a root of unity. Also $(1-\zeta_n)/(1-\zeta_n^{-1})=-\zeta_n$.
+No root of unity in $M$ has order divisible by $q$ since $q-1\nmid n-1$
+for both pairs. Taking the quotient by complex conjugation proves the claim.
+\end{proof}
+
+\paragraph{Finite test.}
+For each prime $\ell\equiv1\pmod{77}$ enumerate $(u':v')$ in
+$\mathbb P^1(\mathbb F_\ell)$ as $(i:1)$ and $(1:0)$.
+For every nontrivial $n$th root $w$ impose
+\[
+ \lambda_q(u'+wv')=\lambda_q(u'+w^{-1}v')
+\]
+when both arguments are nonzero. This is necessary by
+\cref{lem:quot} at the prime sending $\zeta_n$ to $w$, since
+the common projective scale cancels. These reductions exist by the
+power basis index in \cref{lem:class}.
+For the three homogeneous forms on the left of
+\eqref{eq:two} and \eqref{eq:cycl} of degrees $n,n,n-1$, try all $q$ possible
+characters $b_0$ of the common scale. At each nonzero value add
+the degree times $b_0$ to its character, requiring the resulting values
+to be $k\lambda_q(3),j\lambda_q(3),g\lambda_q(n)$, respectively.
+A zero value imposes no test.
+
+At $\ell=463$, for each choice of $n$ the loops in
+\texttt{cubic\_test} over the five pairs and $g=0,1$ retain only
+$g=1$, $j=2$, $k=q-1$ or $(q+1)/2$, with point $(-1:1)$.
+In particular $3\mid N$, and $n\mid U+V$ gives $n\mid N$ by
+$U^n+V^n=3R$. \leavevmode\phantomsection\label{nt:T0_s5}For each surviving choice, take the product $T_0$ of
+those primes $\ell\equiv1\pmod{77}$ through $30000$ at which the
+retained set is exactly $\{(-1:1)\}$. The columns give the number
+of primes and the number of decimal digits of $T_0$.
+\begin{equation}\label{eq:cubetable}
+\begin{array}{cc|rr}
+ n&k&\#&\text{digits}\\\hline
+ 7&10&44&175\\
+ 7&6&40&158\\
+ 11&6&45&179\\
+ 11&4&44&175
+\end{array}
+\end{equation}
+Every counted prime divides $U+V$ and hence $N$. It is prime to
+$3nC(U,V)$, so its $q$th power divides $U+V$ by \eqref{eq:two}.
+All of $t,D,s',E'$ have absolute value at most $4H^{1/3}$ by
+\cref{lem:size} and the linear formulas
+$P_0=U_0+3V_0$, $Q_0=3U_0+V_0$ with their indicated rescalings.
+We conclude
+\[
+ T_0^q\le |U+V|\le 2(4H^{1/3})^{1/n},\qquad
+ H\ge T_0^{231}/2^{3n+6}\ge T_0^{231}/2^{39}>10^{36250},
+\]
+using $T_0\ge10^{157}$ and $2^{39}<10^{12}$.
+This proves part 1 of \cref{th:main}.
+
+\section{Degrees seven and eleven}\label{sec:deg711}
+
+Return to the notation of \cref{lem:norm}, with $p=7$ or $11$.
+\leavevmode\phantomsection\label{nt:thepi_s6}In the real field $M^+$ of \cref{lem:class} for $n=p$ put
+\[
+ \theta_i=\zeta_p^i+\zeta_p^{-i},\qquad
+ \eta_i=2+\theta_i,\qquad \pi_i=(2-\theta_i)/\eta_i
+ \qquad (1\le i\le m).
+\]
+Extend the subscripts by sign and periodicity modulo $p$ for indices
+prime to $p$. The $\eta_i$ are units of norm one by
+$\Phi_p(-1)=1$, and $\pi_i$ has norm $p$ by $\Phi_p(1)=p$.
+
+\begin{lemma}\label{lem:units}
+For $q=r$ and $q=s$ the classes of $\eta_1,\ldots,\eta_{m-1}$
+form a basis of the units of $M^+$ modulo $q$th powers.
+\end{lemma}
+\begin{proof}
+The logarithms of the absolute values of the real embeddings of units
+form a discrete subgroup of the sum-zero hyperplane. Indeed bounded
+logarithms bound the coefficients of the minimal polynomials, leaving
+only finitely many possibilities. A maximal real-linearly independent
+subset generates a subgroup of finite index by reduction to a bounded
+parallelepiped. Thus the logarithmic image has rank at most $m-1$.
+The kernel is $\{\pm1\}$, so for odd $q$ the dimension of the quotient
+is at most $m-1$ by the structure theorem for finitely generated
+abelian groups.
+
+\leavevmode\phantomsection\label{nt:ell_s6}For independence use $\ell=727$ for $p=7$ and $\ell=43$ for $p=11$.
+Both satisfy $\ell\equiv\pm1\pmod p$ and $\ell\equiv1\pmod{rs}$
+in their respective rows. In $\mathbb F_{\ell^2}$ choose a primitive
+$p$th root. Its sum with its inverse is rational over $\mathbb F_\ell$.
+This gives reductions of the $\theta_i$ in $\mathbb F_\ell$ by
+\cref{lem:class}. For all $q^{m-1}$ vectors
+$\mathbf e\in(\mathbb Z/q)^{m-1}$ compute
+\begin{equation}\label{eq:unit-map}
+ \left(\sum_{j=1}^{m-1}e_j\lambda_q(\eta_{ij})\right)_{1\le i\le m}.
+\end{equation}
+The numbers of distinct images for $q=r,s$, respectively, are $121,9$
+at $727$ and $81,2401$ at $43$. These are the initial cardinality
+checks in \texttt{local}, unaffected by the constant translation used
+below. If a unit product were a $q$th power, all its conjugates would
+reduce to $q$th powers and its image would be zero. Injectivity
+therefore proves the lemma.
+\end{proof}
+
+Pairing $X+\zeta_p^iY$ and $X+\zeta_p^{-i}Y$ in
+$(X^p+Y^p)/(X+Y)$ gives $\eta_i u+(2-\theta_i)v$. Hence
+\[
+                  P_*=\prod_{i=1}^m (u+\pi_i v).
+\]
+The factors are pairwise coprime off $p$. Indeed
+$\pi_i-\pi_j=4(\theta_j-\theta_i)/(\eta_i\eta_j)$ and
+$\theta_j-\theta_i=(\zeta_p^j-\zeta_p^i)(1-\zeta_p^{-i-j})$
+for $1\le i<j\le m$. The product is odd and $\gcd(u,v)=1$.
+Thus the valuations of $u+\pi_1v$ outside $p$ are multiples of $r$
+by \eqref{eq:powers}. Its valuation over $p$ is $\alpha$ in
+uniformizer units, by its norm. By \cref{lem:class} and \cref{lem:units} there
+are a vector $\mathbf e$ modulo $r$ and an algebraic integer $\gamma$
+in $M^+$ such that
+\begin{equation}\label{eq:unit-factor}
+        u+\pi_1 v=\pi_1^\alpha
+        \left(\prod_{j=1}^{m-1}\eta_j^{e_j}\right)\gamma^r.
+\end{equation}
+Interchanging $u,v$ gives a second factorization for $v+\pi_1u$,
+with $\beta,s$ and a vector $\mathbf e'$ modulo $s$.
+The two vectors are fixed across all auxiliary primes.
+
+\subsection*{Testing the pair of unit classes}
+
+Take primes $\ell\equiv\pm1\pmod p$ with $\ell\equiv1\pmod{rs}$.
+Use the reductions of \cref{lem:units}. For the first factorization
+define
+\begin{equation}\label{eq:key}
+ C_i=\alpha(2\lambda_r(p)+\lambda_r(\pi_i))
+                +\sum_{j=1}^{m-1} e_j\lambda_r(\eta_{ij}).
+\end{equation}
+When the first projective coordinate is nonzero require
+\begin{equation}\label{eq:condition}
+ \lambda_r\big((u+\pi_i v)/u\big)=C_i
+\end{equation}
+for every nonzero numerator. This follows by reducing each conjugate
+of \eqref{eq:unit-factor} and using that $p^{2\alpha}u$ is an $r$th
+power. At most one numerator vanishes because the $\pi_i$ have distinct
+reductions. Its test can be omitted or its character filled in using
+$\sum_i C_i=\alpha p\lambda_r(p)$, which follows by taking the norms
+of the $\eta_j$ and $\pi_1$.
+When the first coordinate is zero all numerators are nonzero, and
+we require $\lambda_r(u+\pi_i v)-C_i$ to be independent of $i$.
+This allows an arbitrary common scale. Impose the second test at
+the same point by exchanging $u,v$, $\alpha,\beta$, $r,s$ and
+$\mathbf e,\mathbf e'$.
+
+Here are details of the enumeration in \texttt{sieve.py}.
+The function \texttt{traces} uses a root of order $p$ in
+$\mathbb F_\ell$ when $p\mid\ell-1$. Otherwise it searches for
+$T\ne2$ with $D_p(T)=2$ using $c=1$ in the recurrence.
+By \eqref{eq:laurent}, writing $T=z'+1/z'$ gives
+$((z')^p-1)^2=0$, so this is precisely a trace of a primitive
+$p$th root. The other traces follow by the same recurrence.
+The function \texttt{real\_test} groups vectors by \eqref{eq:key}.
+For the larger of $r,s$, one can restrict to the point with zero
+denominator and all ratios for which the first numerator after
+normalization is zero or has character among the first entries of these
+groups. This is exhaustive by \eqref{eq:condition}, since
+$1+\pi_1 v/u$ ranges bijectively over $\mathbb F_\ell$ as $v/u$
+does. All other indices and the other factorization are then tested.
+
+For each possible $(\alpha,\beta)$, start with all vector pairs and
+intersect the sets admitting a point at the primes $727,463,2113$
+in degree seven or $43,463$ in degree eleven. The surviving pairs
+are listed below. For each pair visit all the specified auxiliary primes
+up to $36000$ if $p=7,\beta=0$, up to $97000$ if $p=7,\beta=1$,
+and up to $26000$ if $p=11$. Count a prime when its allowed set
+consists of exactly the point where the indicated coordinate vanishes.
+\leavevmode\phantomsection\label{nt:T1_s6}Let $T_1$ be the product of the counted primes. The last two columns
+give the count and the number of decimal digits of $T_1$.
+Strings in the vector columns give successive coordinates, with $0$
+alone denoting the zero vector.
+\begin{equation}\label{eq:realtable}
+\begin{array}{ccc|cc|c|rr}
+ p&\alpha&\beta&\mathbf e&\mathbf e'&\text{zero}&\#&\text{digits}\\\hline
+ 7&0&0&27&0&u&46&184\\
+ 7&1&0&0&0&u&44&178\\
+ 7&0&1&0&0&v&58&244\\
+ 7&0&1&0&12&v&56&233\\
+ 7&0&1&0&21&v&53&220\\ \hline
+ 11&0&0&0&1541&v&45&177\\
+ 11&0&0&0012&0&u&46&181\\
+ 11&1&0&0&0&u&46&181\\
+ 11&0&1&0&0&v&46&181
+\end{array}
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of \cref{th:main}]
+Each product in \eqref{eq:realtable} contains $463$.
+For a row marked $u$, \eqref{eq:powers} gives $T_1^r\mid u$
+since $p\nmid T_1$, and $T_1\mid a$ by $a^r=uP_*^2$.
+For a row marked $v$ we obtain $T_1^s\mid v$ and $T_1\mid b$.
+By \cref{lem:size}, $H\ge\max(|u|,|v|)^p$.
+In degree seven the smallest exponent obtained from the decimal
+lengths is $219\cdot3\cdot7=4599$, and in degree eleven it is
+$180\cdot3\cdot11=5940$. The inequalities are strict since the
+products are odd. The prime counts in \cref{th:main} follow from
+\eqref{eq:rows} and \eqref{eq:realtable} and $\beta=[p\mid b]$.
+The cubic case was established using \eqref{eq:cubetable}, and
+\cref{lem:affine} and \cref{lem:local} give the dichotomy and parity assertions.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one exclude the cubic root when $3\mid yz$?
+The point $(-1:1)$ survives the split-prime tests, which only
+give divisibility of $U+V$ at the selected primes.
+\item Can the remaining pairs in \eqref{eq:realtable} be ruled out
+globally? The coordinate points that survive many reductions would
+give a zero base if attained over $\mathbb Q$.
+\item Can the three class number conditions be related directly?
+Each field depends on the square classes of a different pair of bases.
+\item What class group restrictions replace those of \cref{th:fields}
+when $e$ or $f$ is nonzero? The cyclic extension can then ramify above
+$2$ or $p$.
+\item Can the irreducible cases be eliminated using the Galois actions
+on the Jacobians of the curves $Y^2=F_p(T)$? The affine actions here
+describe the roots alone.
+\end{enumerate}
+
+\section*{Code and data availability}
+The Python 3 program \texttt{sieve.py} reproduces the finite character tests and prime counts in \eqref{eq:cubetable} and \eqref{eq:realtable} using only the standard library. The source files and the compiled paper are at \url{https://github.com/yspennstate/class-numbers-and-height-bounds-for-signature-3-7-11}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the signature $(3,7,11)$ of the Beal conjecture was taken. Results known before this work are
+those of Darmon and Granville~\cite{DG95} as quoted in \cite{RG}, the modular-method and survey literature~\cite{BCDY15,BMS16,SS12,DS14,FNS17,BCDF19,BCDF25,CKV26,Zhou25a,Zhou25b,OpenAIBeal}, the authors cited in \cite{CK} for the Frey models, and Hilbert as quoted in \cite{Best}, as cited; the combination of the three tests in \cref{th:main} and \cref{th:fields} and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the common field calculation and the real cyclotomic sieve, wrote the verification program and prepared the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the cubic descent and split-prime sieve, suggested the height comparison and independently reproduced the finite calculations,
+and the two agents cross-checked the proofs and finite computations line by line. Two further Codex agents (gpt-6.3-astra) checked the proof of each theorem independently as referees. A further agent checked every cited source against its published record and prepared~the~table~of~notation. A Claude agent (Opus 5.5) checked the final manuscript text before release. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BBBRVY]{Best}
+A.~J. Best, C.~Birkbeck, R.~Brasca, E.~Rodriguez Boidi, R.~Van de Velde
+and A.~Yang, \emph{A complete formalization of Fermat's Last Theorem
+for regular primes in Lean}, arXiv:2410.01466 (2024).
+
+\bibitem[BCDF19]{BCDF19}
+N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$},
+Trans. Amer. Math. Soc. \textbf{371} (2019), 8651--8677.
+
+\bibitem[BCDF25]{BCDF25}
+N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, I},
+J. reine angew. Math. (2025), \url{https://doi.org/10.1515/crelle-2025-0014}.
+
+\bibitem[BCDY15]{BCDY15}
+M.~A. Bennett, I.~Chen, S.~R. Dahmen and S.~Yazdani,
+\emph{Generalized Fermat equations: a miscellany},
+Int. J. Number Theory \textbf{11} (2015), 1--28.
+\url{https://doi.org/10.1142/S179304211530001X}
+
+\bibitem[BMS16]{BMS16}
+M.~A. Bennett, P.~Mih\u{a}ilescu and S.~Siksek,
+\emph{The generalized Fermat equation}, in: \emph{Open Problems in Mathematics},
+Springer, Cham, 2016, pp.~173--205.
+\url{https://doi.org/10.1007/978-3-319-32162-2_3}
+
+\bibitem[CK]{CK}
+I.~Chen and A.~Koutsianas, \emph{Darmon's Program: A survey},
+arXiv:2507.15149 (2025).
+
+\bibitem[CKV26]{CKV26}
+P.~Cazorla Garc\'ia, A.~Koutsianas and L.~Villagra Torcomian,
+\emph{The generalized Fermat equation $Ax^2+By^r=Cz^p$ and applications},
+arXiv:2605.02632 (2026).
+
+\bibitem[DG95]{DG95}
+H.~Darmon and A.~Granville,
+\emph{On the equations $z^m = F(x,y)$ and $Ax^p + By^q = Cz^r$},
+Bull. London Math. Soc. \textbf{27} (1995), 513--543.
+
+\bibitem[DS14]{DS14}
+S.~R. Dahmen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two fifth or seventh powers},
+Acta Arith. \textbf{164} (2014), 65--100.
+
+\bibitem[FNS20]{FNS17}
+N.~Freitas, B.~Naskr\k{e}cki and M.~Stoll,
+\emph{The generalized Fermat equation with exponents $2, 3, n$},
+Compos. Math. \textbf{156} (2020), 77--113.
+
+\bibitem[RG]{RG}
+A.~Ratcliffe and B.~Grechuk, \emph{Generalised Fermat equation:
+a survey of solved cases}, Expos. Math. \textbf{43} (2025), 125688.
+\url{https://doi.org/10.1016/j.exmath.2025.125688}
+
+\bibitem[OAI]{OpenAIBeal}
+OpenAI, \emph{Beal's conjecture and primes of order three},
+preprint, December 2026, \url{https://github.com/openai/math}.
+
+\bibitem[SS12]{SS12}
+S.~Siksek and M.~Stoll,
+\emph{Partial descent on hyperelliptic curves and the generalized Fermat equation $x^3+y^4+z^5=0$},
+Bull. Lond. Math. Soc. \textbf{44} (2012), 151--166.
+
+\bibitem[Zho25a]{Zhou25a}
+Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers},
+arXiv:2503.14510 (2025).
+
+\bibitem[Zho25b]{Zhou25b}
+Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers, II},
+arXiv:2510.05448 (2025).
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$x, y, z$ & Primitive nonzero integer solution of $x^3+y^7=z^{11}$ with $\gcd(x,y,z)=1$ & \mbox{\cref{sec:intro}} & (\ref*{eq:main}), \mbox{\hyperref[eq:main]{p.~\pageref*{eq:main}}} \\
+$H$ & Solution height $\max(|x|^3,|y|^7,|z|^{11})$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:H_s1]{p.~\pageref*{nt:H_s1}}} \\
+$h(\cdot)$ & Ideal class number of a number field & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:h_s1]{p.~\pageref*{nt:h_s1}}} \\
+$p, c, a, r, b, s$ & Row parameters with $A=a^r$, $B=b^s$, and $c^p=A-B$ & \mbox{\cref{sec:intro}} & (\ref*{eq:rows}), \mbox{\hyperref[eq:rows]{p.~\pageref*{eq:rows}}} \\
+$D_0, D_i(T), F_p(T)$ & Dickson polynomials and $F_p(T)=D_p(T)-2(A+B)$ & \mbox{\cref{sec:intro}} & (\ref*{eq:F}), \mbox{\hyperref[eq:F]{p.~\pageref*{eq:F}}} \\
+$\omega(n)$ & Number of distinct prime divisors of a nonzero integer $n$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:omega_s1]{p.~\pageref*{nt:omega_s1}}} \\
+$\zeta_n$ & Primitive $n$th root of unity for $n\ge 1$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:zeta_s1]{p.~\pageref*{nt:zeta_s1}}} \\
+$[C]$ & Indicator of condition $C$ (equals $1$ when $C$ holds, $0$ otherwise) & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:ind_s1]{p.~\pageref*{nt:ind_s1}}} \\
+$m, e, f$ & Half-degree $(p-1)/2$, parity $[2\mid c]$, and local root indicator at $p^2$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:mef_s1]{p.~\pageref*{nt:mef_s1}}} \\
+$J, \Delta, K$ & Quadratic field $\mathbb{Q}(\sqrt{-pAB})$, its discriminant $\Delta$, and $J(\zeta_p+\zeta_p^{-1})$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:JDK_s1]{p.~\pageref*{nt:JDK_s1}}} \\
+$v_\ell$ & $\ell$-adic valuation normalized by $v_\ell(\ell)=1$ & \mbox{\cref{sec:intro}} & Intro., \mbox{\hyperref[nt:vell_s1]{p.~\pageref*{nt:vell_s1}}} \\
+$E, L$ & Quotient field $\mathbb{Q}[T]/(F_p)$ and splitting field of $F_p$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{th:fields}, \mbox{\hyperref[th:fields]{p.~\pageref*{th:fields}}} \\
+$F, w, u, \zeta$ & Shorthand $F=F_p$, $w^2=AB$, $u^p=A+B+2w$, and $\zeta=\zeta_p$ & \mbox{\cref{sec:fields}} & Sec.~2, \mbox{\hyperref[nt:Fwu_s2]{p.~\pageref*{nt:Fwu_s2}}} \\
+$d_i$ & Roots $u\zeta^i+(c^2/u)\zeta^{-i}$ of $F$ indexed by $i\in\mathbb{F}_p$ & \mbox{\cref{sec:fields}} & Lem.~\ref*{lem:affine}, \mbox{\hyperref[lem:affine]{p.~\pageref*{lem:affine}}} \\
+$\sigma, \epsilon, \chi$ & Galois automorphism with $\sigma(w)=\epsilon w$ and $\sigma(\zeta)=\zeta^\chi$ & \mbox{\cref{sec:fields}} & Lem.~\ref*{lem:affine}, \mbox{\hyperref[nt:sig_s2]{p.~\pageref*{nt:sig_s2}}} \\
+$\Phi_p$ & The $p$th cyclotomic polynomial & \mbox{\cref{sec:fields}} & Sec.~2, \mbox{\hyperref[nt:Phip_s2]{p.~\pageref*{nt:Phip_s2}}} \\
+$M, \alpha$ & Imaginary quadratic field $\mathbb{Q}(\sqrt{-xy})$ and $(A+B+2w)/c^p$ ($p=11$) & \mbox{\cref{sec:fields}} & Sec.~2, \mbox{\hyperref[nt:Malpha_s2]{p.~\pageref*{nt:Malpha_s2}}} \\
+$d, U_0, V_0$ & Integer root $d$ of $F_p$ with $U_0=(d+2c)/4$ and $V_0=(d-2c)/4$ & \mbox{\cref{sec:factor}} & Sec.~3, \mbox{\hyperref[nt:UV0_s3]{p.~\pageref*{nt:UV0_s3}}} \\
+$P, P_0, Q_0$ & Binomial form $P(U,V)$ and values $P_0=P(U_0,V_0)$, $Q_0=P(V_0,U_0)$ & \mbox{\cref{sec:factor}} & (\ref*{eq:bin}), \mbox{\hyperref[eq:bin]{p.~\pageref*{eq:bin}}} \\
+$u, v, P_*, Q_*$ & Rescaled integer factors satisfying $A=uP_*^2$ and $B=vQ_*^2$ & \mbox{\cref{sec:factor}} & Lem.~\ref*{lem:norm}, \mbox{\hyperref[lem:norm]{p.~\pageref*{lem:norm}}} \\
+$\alpha, \beta$ & Divisibility indicators $[p\mid u]=[p\mid a]$ and $[p\mid v]=[p\mid b]$ ($p=7,11$) & \mbox{\cref{sec:factor}} & (\ref*{eq:powers}), \mbox{\hyperref[eq:powers]{p.~\pageref*{eq:powers}}} \\
+$a', b'$ & Square roots $\sqrt{|U_0|}$ and $\sqrt{|V_0|}$ in the size comparison & \mbox{\cref{sec:factor}} & Lem.~\ref*{lem:size}, \mbox{\hyperref[nt:abp_s3]{p.~\pageref*{nt:abp_s3}}} \\
+$S(n), R_p(n), W$ & Greatest square dividing $|n|$, even-valuation prime product, and bound $W(n,k)$ & \mbox{\cref{sec:factor}} & Prop.~\ref*{prop:squares}, \mbox{\hyperref[nt:prop_sq]{p.~\pageref*{nt:prop_sq}}} \\
+$M, M^+$ & Cyclotomic field $\mathbb{Q}(\zeta_n)$ and real subfield $\mathbb{Q}(\zeta_n+\zeta_n^{-1})$ ($n=7,11$) & \mbox{\cref{sec:cyclo}} & Lem.~\ref*{lem:class}, \mbox{\hyperref[lem:class]{p.~\pageref*{lem:class}}} \\
+$\lambda_q$ & $q$th-power character homomorphism from $\mathbb{F}_\ell^\times$ to $\mathbb{Z}/q\mathbb{Z}$ & \mbox{\cref{sec:cyclo}} & Sec.~4, \mbox{\hyperref[nt:lamq_s4]{p.~\pageref*{nt:lamq_s4}}} \\
+$n, q, t, D, s', E'$ & Cubic-branch exponents $(7,11)$ or $(11,7)$ and factored power pairs $tD^2$, $s'E'^2=N^q$ & \mbox{\cref{sec:cubic}} & Sec.~5, \mbox{\hyperref[nt:cub_s5]{p.~\pageref*{nt:cub_s5}}} \\
+$U, V, R, S, k, j$ & Coprime $n$th roots and cofactors in $U^n+V^n=3^k a_1^q$ and $U^n-8V^n=3^j b_1^q$ & \mbox{\cref{sec:cubic}} & (\ref*{eq:two}), \mbox{\hyperref[eq:two]{p.~\pageref*{eq:two}}} \\
+$C(U,V), g, W$ & Cyclotomic quotient $\sum_{i=0}^{n-1}U^{n-1-i}(-V)^i=n^g W^q$ with $g=[n\mid U+V]$ & \mbox{\cref{sec:cubic}} & (\ref*{eq:cycl}), \mbox{\hyperref[eq:cycl]{p.~\pageref*{eq:cycl}}} \\
+$\xi, T_0$ & Cyclotomic factor $U+\zeta_n V$ and product of sieving primes in~(\ref*{eq:cubetable}) & \mbox{\cref{sec:cubic}} & Sec.~5, \mbox{\hyperref[nt:T0_s5]{p.~\pageref*{nt:T0_s5}}} \\
+$\theta_i, \eta_i, \pi_i$ & Real cyclotomic traces $\zeta_p^i+\zeta_p^{-i}$, units $2+\theta_i$, and $(2-\theta_i)/\eta_i$ & \mbox{\cref{sec:deg711}} & Sec.~6, \mbox{\hyperref[nt:thepi_s6]{p.~\pageref*{nt:thepi_s6}}} \\
+$\ell$ & Auxiliary prime with $\ell\equiv\pm 1\pmod p$ and $\ell\equiv 1\pmod{rs}$ & \mbox{\cref{sec:deg711}} & Lem.~\ref*{lem:units}, \mbox{\hyperref[nt:ell_s6]{p.~\pageref*{nt:ell_s6}}} \\
+$\mathbf{e}, \mathbf{e}'$ & Unit-class exponent vectors modulo $r$ and modulo $s$ & \mbox{\cref{sec:deg711}} & (\ref*{eq:unit-factor}), \mbox{\hyperref[eq:unit-factor]{p.~\pageref*{eq:unit-factor}}} \\
+$C_i, T_1$ & Character targets and product of counted sieving primes in degrees seven and eleven & \mbox{\cref{sec:deg711}} & Sec.~6, \mbox{\hyperref[nt:T1_s6]{p.~\pageref*{nt:T1_s6}}} \\
+\end{longtable}
+\end{document}
